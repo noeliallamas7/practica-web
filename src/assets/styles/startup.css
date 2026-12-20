@@ -16,18 +16,12 @@
     .boot-screen { background: #000; color: #fff; }
     .boot-content { width: min(390px, calc(100vw - 48px)); text-align: center; }
     .windows-mark {
-      display: grid;
-      width: 44px;
-      height: 39px;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 2px;
+      display: inline-block;
+      flex: 0 0 auto;
+      font-size: 39px;
+      line-height: 1;
       transform: skewY(-9deg);
     }
-    .windows-mark span:nth-child(1) { background: #f04b32; }
-    .windows-mark span:nth-child(2) { background: #82c341; }
-    .windows-mark span:nth-child(3) { background: #168bd1; }
-    .windows-mark span:nth-child(4) { background: #ffc629; }
     .boot-content > .windows-mark { margin: 0 auto 17px; }
     .boot-content h1 { margin: 0; font-size: 24px; font-weight: 400; letter-spacing: .01em; }
     .boot-content h1 small { display: block; margin-top: 4px; font-size: 17px; font-weight: 400; }

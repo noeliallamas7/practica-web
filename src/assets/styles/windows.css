@@ -39,14 +39,15 @@
 
     .window-control {
       display: grid;
-      width: 20px;
-      height: 19px;
+      width: 24px;
+      height: 24px;
       place-items: center;
       border: 2px outset #eee;
       border-radius: 0;
       background: #c0c0c0;
       color: #111;
-      font-size: 11px;
+      padding: 0;
+      font-size: 14px;
       line-height: 1;
     }
 
@@ -299,7 +300,6 @@
     }
 
     .window-title { font-size: 11px; }
-    .window-control { width: 19px; height: 18px; }
     .window-body { max-height: calc(100vh - 80px); padding: 12px; }
     .window-hero { margin: -12px -12px 12px; padding: 12px; background: #d7e3ef; }
     .window-hero h2 { font-size: 17px; }
@@ -488,7 +488,19 @@
     .relationship-typing { flex: 0 0 auto; color: #fff3a6; font-size: 9px; white-space: nowrap; animation: messenger-typing 1s steps(2, start) infinite; }
     .relationship-typing[hidden] { display: none; }
     .relationship-controls { display: flex; flex: 0 0 auto; gap: 2px; }
-    .relationship-controls button { width: 20px; height: 19px; padding: 0; border: 2px outset #eee; background: #d4d0c8; color: #111; font: bold 13px Arial, sans-serif; line-height: 12px; }
+    .relationship-controls button {
+      display: grid;
+      box-sizing: border-box;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      padding: 0;
+      border: 2px outset #eee;
+      background: #d4d0c8;
+      color: #111;
+      cursor: pointer;
+    }
+    .relationship-controls button:focus-visible { outline: 2px solid #ffd44f; outline-offset: 1px; }
     .relationship-message { min-height: 48px; padding: 9px 10px 5px; background: #fff; }
     .relationship-reply { display: flex; gap: 5px; padding: 7px; border-top: 1px solid #aaa; }
     .relationship-reply input {
@@ -516,7 +528,6 @@
     .relationship-send-status[hidden] { display: none; }
     .relationship-blocked { margin: 0 7px 7px; padding: 7px; border: 1px inset #eee; background: #ece9d8; color: #8a1010; font-weight: 700; }
     .relationship-blocked[hidden] { display: none; }
-
     @keyframes messenger-arrive {
       from { opacity: 0; }
       to { opacity: 1; }

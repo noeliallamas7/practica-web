@@ -1,3 +1,5 @@
+import 'bootstrap-icons/font/bootstrap-icons.css'
+
 import './assets/styles/base.css'
 import './assets/styles/desktop.css'
 import './assets/styles/windows.css'

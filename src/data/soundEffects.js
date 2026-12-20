@@ -6,13 +6,10 @@ export const popupSoundEffects = [
   { name: "alert", type: "triangle", frequencies: [880, 660, 880], noteInterval: 0.1, duration: 0.34, gain: 0.03 }
 ]
 
-export const antivirusSoundEffects = {
-  scan: { type: "triangle", frequencies: [620, 390], interval: 0.14, duration: 0.32 },
-  security: { type: "sine", frequencies: [280, 560, 840], interval: 0.08, duration: 0.36 },
-  toast: { type: "sine", frequencies: [1047, 784], interval: 0.11, duration: 0.29 },
-  install: { type: "square", frequencies: [330, 440, 554], interval: 0.1, duration: 0.34 },
-  novia: { type: "sawtooth", frequencies: [720, 490, 260], interval: 0.09, duration: 0.35 }
-}
+export const antivirusSoundEffects = [
+  { name: "antivirus-low", type: "triangle", frequencies: [130, 82], interval: 0.14, duration: 0.42 },
+  { name: "antivirus-deep", type: "sine", frequencies: [112, 70], interval: 0.13, duration: 0.4 }
+]
 
 export const messengerSoundEffect = {
   type: "sine",

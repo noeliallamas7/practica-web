@@ -2,7 +2,7 @@
   <section class="startup-screen login-screen" id="login-screen" aria-label="Inicio de sesión">
     <div class="login-panel">
       <div class="login-brand">
-        <div class="windows-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <i class="bi bi-windows windows-mark" aria-hidden="true"></i>
         <div><strong>Windows 2000</strong><span>Professional</span></div>
       </div>
       <div class="login-divider"></div>

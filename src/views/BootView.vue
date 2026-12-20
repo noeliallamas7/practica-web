@@ -1,7 +1,7 @@
 <template>
   <section class="startup-screen boot-screen" id="boot-screen" aria-label="Arranque de Windows 2000">
     <div class="boot-content">
-      <div class="windows-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <i class="bi bi-windows windows-mark" aria-hidden="true"></i>
       <h1>Microsoft<small>Windows 2000 Professional</small></h1>
       <div class="boot-progress" role="progressbar" aria-label="Arrancando Windows" aria-valuemin="0" aria-valuemax="100">
         <div class="boot-progress-track"><span></span></div>

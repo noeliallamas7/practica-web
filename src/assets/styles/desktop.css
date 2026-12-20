@@ -390,3 +390,90 @@
       .tray { height: 25px; gap: 5px; padding: 0 4px; }
       .tray-icons { gap: 4px; }
     }
+
+    .shutdown-overlay {
+      position: fixed;
+      z-index: 3000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      background: rgba(0, 0, 0, .32);
+    }
+
+    .shutdown-dialog {
+      width: min(390px, calc(100vw - 24px));
+      border: 2px outset #eee;
+      background: #d4d0c8;
+      box-shadow: 3px 4px 0 rgba(0, 0, 0, .38);
+      color: #111;
+      font: 12px Tahoma, Arial, sans-serif;
+    }
+
+    .shutdown-dialog-titlebar {
+      display: flex;
+      min-height: 30px;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+    }
+
+    .shutdown-dialog-titlebar i { color: #ffd44f; font-size: 15px; }
+    .shutdown-dialog-titlebar h2 { margin: 0; font-size: 12px; }
+
+    .shutdown-dialog-content {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 16px 14px 12px;
+    }
+
+    .shutdown-dialog-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      color: #124e8b;
+      font-size: 30px;
+    }
+
+    .shutdown-choice { display: grid; min-width: 0; gap: 7px; }
+    .shutdown-choice label { line-height: 1.35; }
+
+    .shutdown-choice select {
+      width: 100%;
+      min-width: 0;
+      padding: 4px 6px;
+      border: 2px inset #eee;
+      border-radius: 0;
+      background: #fff;
+      color: #111;
+      font: 12px Tahoma, Arial, sans-serif;
+    }
+
+    .shutdown-dialog-buttons { display: flex; justify-content: center; gap: 8px; padding: 0 12px 12px; }
+    .shutdown-dialog-buttons button { min-width: 80px; padding: 5px 12px; border: 2px outset #eee; border-radius: 0; background: #c0c0c0; color: #111; font: 11px Tahoma, Arial, sans-serif; }
+    .shutdown-choice select:focus-visible,
+    .shutdown-dialog-buttons button:focus-visible { outline: 2px solid #0a246a; outline-offset: 1px; }
+
+    .power-off-screen {
+      position: fixed;
+      z-index: 20000;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 22px;
+      padding: 24px;
+      background: #000;
+      color: #fff;
+      font: 14px Tahoma, Arial, sans-serif;
+      text-align: center;
+    }
+
+    .power-off-screen h1 { margin: 0; font-size: 16px; font-weight: 400; }
+    .power-off-screen button { padding: 5px 18px; border: 2px outset #eee; border-radius: 0; background: #c0c0c0; color: #111; font: 12px Tahoma, Arial, sans-serif; }
+    .power-off-screen button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

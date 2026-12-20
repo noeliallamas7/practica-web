@@ -29,7 +29,7 @@ export function initializeMessengerAudio(playOnResume = true, onPlaybackError) {
     audioContext = new AudioContextConstructor()
   }
 
-  const resumeAudio = audioContext.resume()
+  const resumeAudio = soundsMuted ? audioContext.suspend() : audioContext.resume()
   if (!playOnResume) {
     resumeAudio.catch((error) => {
       console.error('No se pudo activar el sonido de Windows Messenger.', error)
@@ -85,10 +85,12 @@ export function playPopupSound() {
   oscillator.stop(now + sound.duration + 0.01)
 }
 
-export function playAntivirusSound(variant) {
+export function playAntivirusSound() {
   if (soundsMuted || !audioContext || audioContext.state !== 'running') return
 
-  const sound = antivirusSoundEffects[variant] || antivirusSoundEffects.security
+  const availableSounds = antivirusSoundEffects.filter((sound) => sound.name !== lastPopupSound)
+  const sound = availableSounds[Math.floor(Math.random() * availableSounds.length)]
+  lastPopupSound = sound.name
   const now = audioContext.currentTime
   const volume = audioContext.createGain()
   const oscillator = audioContext.createOscillator()

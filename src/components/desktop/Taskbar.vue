@@ -21,6 +21,14 @@
       >
         <i class="bi" :class="window.icon" aria-hidden="true"></i> {{ window.title }}
       </button>
+      <button
+        v-if="session.isChatNotificationMinimized"
+        class="task-app active"
+        type="button"
+        @click="session.restoreChatNotification"
+      >
+        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Conversación con novia
+      </button>
     </div>
     <div class="tray">
       <div class="tray-icons">

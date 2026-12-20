@@ -21,35 +21,96 @@
       </div>
     </div>
     <div class="menu-footer">
-      <button id="restart-button" type="button" @click="restart"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Reiniciar</button>
-      <button id="power-button" type="button" @click="powerOff">⏻ &nbsp; Apagar equipo</button>
+      <button id="restart-button" type="button" @click="emit('restart')"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Reiniciar</button>
+      <button id="power-button" ref="powerButton" type="button" @click="openShutdownDialog"><i class="bi bi-power" aria-hidden="true"></i> &nbsp; Apagar equipo</button>
     </div>
   </aside>
+  <div v-if="isShutdownDialogOpen" class="shutdown-overlay" @click.self="closeShutdownDialog">
+    <section
+      class="shutdown-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shutdown-dialog-title"
+      @keydown.esc.stop.prevent="closeShutdownDialog"
+      @keydown.tab="trapDialogFocus"
+    >
+      <header class="shutdown-dialog-titlebar">
+        <i class="bi bi-windows" aria-hidden="true"></i>
+        <h2 id="shutdown-dialog-title">Apagar Windows</h2>
+      </header>
+      <div class="shutdown-dialog-content">
+        <i class="bi bi-power shutdown-dialog-icon" aria-hidden="true"></i>
+        <div class="shutdown-choice">
+          <label for="shutdown-action">¿Qué desea que haga el equipo?</label>
+          <select id="shutdown-action" ref="shutdownActionSelect" v-model="selectedAction">
+            <option value="restart">Reiniciar</option>
+            <option value="power-off">Apagar</option>
+            <option value="safe-mode">Quitar ventanas emergentes (modo seguro)</option>
+          </select>
+        </div>
+      </div>
+      <footer class="shutdown-dialog-buttons">
+        <button type="button" @click="acceptShutdownAction">Aceptar</button>
+        <button type="button" @click="closeShutdownDialog">Cancelar</button>
+      </footer>
+    </section>
+  </div>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
+import { nextTick, ref } from 'vue'
+import { usePopupsStore } from '../../stores/popups'
 import { useSessionStore } from '../../stores/session'
 import { useWindowsStore } from '../../stores/windows'
 
-const emit = defineEmits(['power-off'])
-const router = useRouter()
+const emit = defineEmits(['power-off', 'restart'])
 const session = useSessionStore()
 const windows = useWindowsStore()
+const popups = usePopupsStore()
+const isShutdownDialogOpen = ref(false)
+const selectedAction = ref('power-off')
+const powerButton = ref(null)
+const shutdownActionSelect = ref(null)
 
 function launchWindow(id) {
   windows.openWindow(id)
   session.closeStartMenu()
 }
 
-function restart() {
-  session.resetSession()
-  windows.resetWindows()
-  router.push({ name: 'boot' })
+function openShutdownDialog() {
+  isShutdownDialogOpen.value = true
+  nextTick(() => shutdownActionSelect.value?.focus())
 }
 
-function powerOff() {
-  session.closeStartMenu()
-  emit('power-off')
+function closeShutdownDialog() {
+  isShutdownDialogOpen.value = false
+  nextTick(() => powerButton.value?.focus())
+}
+
+function acceptShutdownAction() {
+  isShutdownDialogOpen.value = false
+  if (selectedAction.value === 'restart') {
+    emit('restart')
+    return
+  }
+  if (selectedAction.value === 'power-off') {
+    emit('power-off')
+    return
+  }
+  popups.clearPopupsForSafeMode()
+  nextTick(() => powerButton.value?.focus())
+}
+
+function trapDialogFocus(event) {
+  const focusableElements = Array.from(event.currentTarget.querySelectorAll('select, button:not([disabled])'))
+  const firstElement = focusableElements[0]
+  const lastElement = focusableElements[focusableElements.length - 1]
+  if (event.shiftKey && document.activeElement === firstElement) {
+    event.preventDefault()
+    lastElement.focus()
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    event.preventDefault()
+    firstElement.focus()
+  }
 }
 </script>
